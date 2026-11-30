@@ -8,7 +8,6 @@ export class HomePage {
   private readonly searchResults: Locator;
   private readonly productNames: Locator;
   private readonly noResultsMessage: Locator;
-  private readonly productCards: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -18,7 +17,6 @@ export class HomePage {
     this.searchResults = page.locator('[data-test="search_completed"]');
     this.productNames = this.searchResults.locator('[data-test="product-name"]');
     this.noResultsMessage = page.locator('[data-test="no-results"]');
-    this.productCards = page.locator('[data-test="product-name"]');
   }
 
   async goto() {
@@ -40,10 +38,6 @@ export class HomePage {
 
   get noResultsLocator(): Locator {
     return this.noResultsMessage;
-  }
-
-  get productCardsLocator(): Locator {
-    return this.productCards;
   }
 
   async getProductNames(): Promise<string[]> {
