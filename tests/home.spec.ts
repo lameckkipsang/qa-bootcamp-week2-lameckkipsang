@@ -1,8 +1,12 @@
 import { test, expect } from '@playwright/test';
+import { HomePage } from '../pages/HomePage';
 
-const BASE_URL = 'https://practicesoftwaretesting.com';
+const BASE_URL = process.env.BASE_URL || 'https://practicesoftwaretesting.com';
 
-test('home page has the expected title', async ({ page }) => {
-  await page.goto(BASE_URL);
-  await expect(page).toHaveTitle('Practice Software Testing - Toolshop - v5.0');
+test('home page loads with expected title and visible main sections', async ({ page }) => {
+  const homePage = new HomePage(page);
+  await homePage.goto(BASE_URL);
+  await expect(page).toHaveTitle(/Practice Software Testing/);
+  await expect(homePage.navBarLocator).toBeVisible();
+  await expect(homePage.productListLocator).toBeVisible();
 });
