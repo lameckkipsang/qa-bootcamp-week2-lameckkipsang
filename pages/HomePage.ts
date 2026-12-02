@@ -4,9 +4,9 @@ export class HomePage {
   private readonly page: Page;
   private readonly searchInput: Locator;
   private readonly searchButton: Locator;
-  private readonly searchCaption: Locator;
   private readonly searchResults: Locator;
-  private readonly productNames: Locator;
+  readonly searchCaption: Locator;
+  readonly productNames: Locator;
 
   constructor(page: Page) {
     this.page = page;

@@ -11,10 +11,6 @@ test('C1 Search by name', async ({ page }) => {
   await expect(homePage.searchCaption).toContainText(/pliers/i);
   await expect(homePage.productNames.first()).toBeVisible();
 
-  const names = await homePage.getProductNames();
-  expect(names.length).toBeGreaterThan(0);
-
-  for (const name of names) {
-    expect(name.toLowerCase()).toContain('pliers');
-  }
+  // Retries until every product name contains pliers (case-insensitive)
+  await expect(homePage.productNames.filter({ hasNotText: /pliers/i })).toHaveCount(0);
 });
